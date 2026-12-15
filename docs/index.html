@@ -1,209 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Line5 Orbs - Puzzle Game for iPhone</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6760958284, affiliate-data=pt=128663254&amp;ct=Line5Try&amp;mt=8">
+<title>Line5 Orbs · Can you clear ten in one swap?</title>
+<meta name="description" content="Find the single swap that completes two lines. Play a free puzzle here, or try Classic on iPhone and iPad.">
+<meta property="og:title" content="Can you clear ten in one swap? · Line5 Orbs">
+<meta property="og:description" content="Try it here. Tap two orbs and make two lines of five.">
+<meta property="og:image" content="https://david-liu-g.github.io/line5-orbs/screenshot1.png">
+<link rel="icon" href="icon.png">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  background: #0a0e1a;
-  color: #e0d6ff;
-  font-family: 'Inter', sans-serif;
-  min-height: 100vh;
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdf99}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;color:#f8f8ff;background:#09102b;font:16px/1.4 system-ui,sans-serif}
+#sky,#dust{width:100%;height:100%;position:fixed;inset:0;z-index:-3;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(100deg,#04091de3,#0b112962 56%,#06062227 85%),linear-gradient(transparent 60%,#02051cd9);z-index:-1}
+a,button{color:inherit;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{text-underline-offset:4px}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+header,main,footer{width:min(1080px,91vw);margin:auto;display:flex;align-items:center;justify-content:space-between}
+header{padding:20px 0;margin-block:0}
+.brand{display:flex;align-items:center;font:bold italic 24px Georgia,serif;gap:5px}
+.brand img{width:40px;border-radius:23%;margin-right:7px}
+.brand i,em,small,#result.won{color:var(--gold)}
+#lang,#tip,#friend{border:1px solid #c6dfff63;border-radius:99px;font-size:14px;padding:9px 16px;background:#08143688;font-weight:600}
+button:hover{filter:brightness(1.18)}
+main{display:grid;align-items:center;grid-template-columns:1fr 1fr;grid-template-areas:"ask game" "store game";gap:28px 6vw}
+section{grid-area:ask;align-self:end}
+small{font-weight:700;font-size:12px;letter-spacing:.19em}
+h1{font:normal clamp(59px,6vw,90px)/1.02 Georgia,serif;letter-spacing:-.05em;margin:15px 0}
+:lang(zh-Hans) h1{font:750 clamp(44px,5vw,68px)/1.24 system-ui;letter-spacing:0}
+p{margin:0 auto 0 0;color:#e4eaff;font-size:clamp(17px,1.5vw,21px);max-width:35ch}
+article{grid-area:game;text-align:center;width:min(100%,59svh);justify-self:center}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;background:#080f2b;gap:3px;border-radius:6%;padding:2%;box-shadow:0 0 0 1px #acd4ffb0,0 2px 0 4px #243361,0 22px 45px #07062088,0 0 72px #7cb3ff42}
+.cell{border-radius:22%;padding:0;background:linear-gradient(148deg,#263965,#151e43);box-shadow:inset 1px 1px 0 #aecbff20;display:grid;place-items:center;position:relative}
+.cell:disabled{cursor:default;opacity:1}
+.cell:nth-child(3n){background:linear-gradient(148deg,#243358,#151b3c)}
+.cell img[hidden]{display:none}
+.cell img{width:92%;filter:drop-shadow(0 3px 3px #060523);pointer-events:none;position:absolute}
+.cell.pick,.cell.clue{box-shadow:inset 0 0 0 2px #ffe495,0 0 18px #ffcb6899;background:#615177}
+.cell.pick img{transform:translateY(-7%)}
+.cell.cleared{background:#31579c}
+.cell.cleared:before{content:'✦';font-size:21px;color:#ffedbf}
+#result{font-size:16px;font-weight:600;min-height:3.1em;padding:0 3px;margin:14px 0 5px;display:grid;place-content:center;text-wrap:balance;text-shadow:0 1px 4px #020419}
+.controls{display:flex;gap:12px;justify-content:center}
+aside{grid-area:store;align-self:start}
+#store{display:inline-flex;align-items:center;justify-content:center;gap:13px;background:linear-gradient(135deg,#ffefc7,#ffc568);padding:15px 22px;color:#16132b;text-decoration:none;font-size:17px;font-weight:750;border-radius:16px;box-shadow:0 5px 30px #ffae4626}
+#store:after{content:'↗'}
+aside div{color:#ccdaff;font-size:14px;margin-top:12px}
+footer{font-size:13px;margin-block:0;gap:16px;padding:26px 0;color:#bfceed}
+footer span{margin-right:auto}
+@media(max-width:760px){
+ body:before{background:linear-gradient(#040b24ae,#09122d33 40%,#030821e8 90%)}
+ header,main,footer{width:min(91vw,440px)}
+ header{padding:12px 0}.brand{font-size:21px}.brand img{width:32px}
+ main{display:flex;flex-direction:column;gap:16px;text-align:center}
+ section,aside{align-self:center}small{display:none}
+ h1,:lang(zh-Hans) h1{font-size:clamp(27px,8.6vw,42px);margin:3px 0 9px}
+ h1 br{display:none}p{font-size:15px;margin:auto;text-wrap:balance}
+ article{width:min(100%,max(285px,49svh))}
+ #board{gap:2px}#result{font-size:14px;margin:9px 0 1px}
+ #store{padding:12px 21px;font-size:16px}aside div{font-size:12px;margin-top:7px}
+ footer{padding:16px 0;font-size:12px}#lang,#tip,#friend{padding:8px 14px;font-size:13px}
 }
-
-.hero {
-  text-align: center;
-  padding: 80px 24px 40px;
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-.icon {
-  width: 120px;
-  height: 120px;
-  border-radius: 28px;
-  margin-bottom: 24px;
-  box-shadow: 0 8px 32px rgba(255, 110, 199, 0.2);
-}
-
-h1 {
-  font-size: 42px;
-  font-weight: 800;
-  background: linear-gradient(135deg, #ff6ec7, #7c83ff, #40e0d0);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 12px;
-}
-
-.tagline {
-  font-size: 20px;
-  color: #ffb6e0;
-  margin-bottom: 32px;
-  font-weight: 600;
-}
-
-.description {
-  font-size: 16px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 40px;
-}
-
-.app-store-badge {
-  display: inline-block;
-  margin-bottom: 48px;
-}
-
-.app-store-badge img {
-  height: 54px;
-}
-
-.screenshots {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  padding: 0 24px 60px;
-  overflow-x: auto;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.screenshots img {
-  height: 480px;
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-}
-
-.features {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0 24px 60px;
-}
-
-.features h2 {
-  font-size: 24px;
-  font-weight: 800;
-  margin-bottom: 20px;
-  color: #fff;
-  text-align: center;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.feature {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
-  padding: 20px;
-}
-
-.feature .emoji {
-  font-size: 28px;
-  margin-bottom: 8px;
-}
-
-.feature h3 {
-  font-size: 15px;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 4px;
-}
-
-.feature p {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.5);
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  padding: 40px 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-footer a {
-  color: #7c83ff;
-  text-decoration: none;
-}
-
-footer p {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.3);
-  margin-top: 8px;
-}
-
-@media (max-width: 500px) {
-  h1 { font-size: 32px; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .screenshots img { height: 360px; }
-}
+@media(max-height:700px) and (max-width:760px){main{gap:10px}header{padding:7px 0}#result{min-height:2.9em;margin-top:6px}h1{margin:0 0 4px}}
 </style>
 </head>
 <body>
-
-<div class="hero">
-  <img src="icon.png" alt="Line5 Orbs icon" class="icon">
-  <h1>Line5 Orbs</h1>
-  <p class="tagline">Line up 5 glowing orbs to clear them &mdash; how long can you survive?</p>
-  <p class="description">
-    A classic puzzle strategy game with a magical anime-inspired aesthetic.
-    On an 8&times;8 grid, 3 colorful glowing orbs appear each turn. Tap to select,
-    tap to move &mdash; line up 5 or more same-color orbs to clear them and score points.
-    Plan ahead, think strategically, and see how high you can score before the board fills up!
-  </p>
-  <!-- Replace # with your App Store link once approved -->
-  <a href="#" class="app-store-badge">
-    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-  </a>
-</div>
-
-<div class="screenshots">
-  <img src="screenshot1.png" alt="Gameplay screenshot 1">
-</div>
-
-<div class="features">
-  <h2>Features</h2>
-  <div class="feature-grid">
-    <div class="feature">
-      <div class="emoji">🎨</div>
-      <h3>6 Vibrant Colors</h3>
-      <p>Neon-glowing orbs with anime-style shine highlights</p>
-    </div>
-    <div class="feature">
-      <div class="emoji">✨</div>
-      <h3>Particle Effects</h3>
-      <p>Sparkles on select, trails on move, explosions on clear</p>
-    </div>
-    <div class="feature">
-      <div class="emoji">🏆</div>
-      <h3>Game Center</h3>
-      <p>Leaderboards and achievements to compete globally</p>
-    </div>
-    <div class="feature">
-      <div class="emoji">🧠</div>
-      <h3>Strategic Depth</h3>
-      <p>Simple to learn, challenging to master</p>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <a href="https://github.com/David-Liu-G/line5-orbs/issues">Support</a> &nbsp;|&nbsp;
-  <a href="https://github.com/David-Liu-G/line5-orbs">GitHub</a>
-  <p>&copy; 2026 Ge Liu. All rights reserved.</p>
-</footer>
-
+<canvas id="sky"></canvas><canvas id="dust"></canvas>
+<header><div class="brand"><img src="icon.png" alt="">Line5 <i>Orbs</i></div><button id="lang">中文</button></header>
+<main>
+<section>
+<small id="eyebrow"></small>
+<h1><span id="ask"></span> <br><em id="ten"></em></h1>
+<p id="how"></p>
+</section>
+<article>
+<div id="board"></div>
+<div id="result" role="status"></div>
+<div class="controls"><button id="tip"></button><button id="friend"></button></div>
+</article>
+<aside>
+<a id="store" href="https://apps.apple.com/app/apple-store/id6760958284?pt=128663254&amp;ct=Line5Try&amp;mt=8">Get Classic on the App Store</a>
+<div id="note"></div>
+</aside>
+</main>
+<footer><span>© 2026 Ge Liu</span><a id="support" href="https://github.com/David-Liu-G/line5-orbs/issues">Support</a><a id="privacy" href="privacy.html">Privacy</a></footer>
+<script src="board.js"></script>
+<script src="trial.js"></script>
 </body>
 </html>
