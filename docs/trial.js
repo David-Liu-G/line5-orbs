@@ -4,8 +4,11 @@ const copy = {
   eyebrow:['LINE5 ORBS   /   PLAY A PUZZLE', 'LINE5 ORBS   /   在线试玩'],
   how:['Tap two orbs to swap them. Complete two lines of five matching colors in one move.', '点两颗球交换位置，让两排同时连成同色五连。'],
   lang:['中文','English'], support:['Support','支持'],privacy:['Privacy','隐私'],
-  store:['Get Classic on the App Store','在 App Store 下载经典版'],
-  note:['Free on iPhone and iPad. This puzzle is a web preview.', 'iPhone 和 iPad 免费下载。本题为网页预览。'],
+  store:['Get Line5 Orbs free','免费下载 Line5 Orbs'],
+  note:['12 puzzles and Daily Orbit on iPhone and iPad.', 'iPhone 和 iPad 版有 12 道谜题和每日星轨。'],
+  download:['Play more on the App Store','去 App Store 下载更多关卡'],
+  daily:['Solve one puzzle in the app to unlock Daily Orbit. Clear 15 orbs in two swaps.', '在游戏里解开任意一关，解锁每日星轨。试试两次交换消掉 15 颗球。'],
+  scanHint:['Scan with your iPhone.', '用 iPhone 扫码下载。'],
   friend:['Challenge a friend','考考朋友'], hint:['Hint','提示'], again:['Play again','再玩一次'],
   start:['Which two orbs are in the wrong rows?', '哪两颗球站错了排？'],
   pick:['Now tap a different color.', '再点一颗不同颜色的球。'],
@@ -37,6 +40,11 @@ function render(){
   document.documentElement.lang=chinese?'zh-Hans':'en'
   for(const key of Object.keys(copy)) if($(key)) $(key).textContent=t(key)
   const win=state==='win'
+  if(win) {
+    $('note').textContent=t('daily')
+    $('store').textContent=t('download')
+  }
+  if($('scan').offsetWidth && $('scan').naturalWidth) $('note').textContent=t('scanHint')+' '+$('note').textContent
   $('result').classList.toggle('won',win)
   $('result').textContent=t(state)
   $('tip').textContent=t(win?'again':'hint')
@@ -98,10 +106,12 @@ $('friend').onclick=async()=>{
   }catch(e){if(e.name!=='AbortError')window.prompt(t('invite'),url)}
 }
 const source=new URLSearchParams(location.search).get('via')
-if(['friend','video'].includes(source)){
-  const link=new URL($('store').href)
-  link.searchParams.set('ct',source==='friend'?'Line5Friends':'Line5Video')
-  $('store').href=link.href
-}
+const campaign=new Map([['friend','Line5Friends'],['video','Line5Video'],['instagram','Line5IGTry']]).get(source)
+const link=new URL($('store').href)
+if(campaign) link.searchParams.set('ct',campaign)
+$('store').href=link.href
+$('scan').onload=render
+$('scan').onerror=()=>{ $('scan').style.display='none'; render() }
+matchMedia('(min-width:980px) and (hover:hover) and (pointer:fine)').addEventListener('change',render)
 window.addEventListener('resize',backdrop)
 backdrop();shimmer(0);render()

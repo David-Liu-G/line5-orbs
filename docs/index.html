@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6760958284, affiliate-data=pt=128663254&amp;ct=Line5Try&amp;mt=8">
 <title>Line5 Orbs · Can you clear ten in one swap?</title>
-<meta name="description" content="Find the single swap that completes two lines. Play a free puzzle here, or try Classic on iPhone and iPad.">
+<meta name="description" content="Find the single swap that completes two lines. Play here, then try 12 puzzles and Daily Orbit on iPhone or iPad.">
 <meta property="og:title" content="Can you clear ten in one swap? · Line5 Orbs">
 <meta property="og:description" content="Try it here. Tap two orbs and make two lines of five.">
 <meta property="og:image" content="https://david-liu-g.github.io/line5-orbs/screenshot1.png">
@@ -50,6 +50,14 @@ aside{grid-area:store;align-self:start}
 #store{display:inline-flex;align-items:center;justify-content:center;gap:13px;background:linear-gradient(135deg,#ffefc7,#ffc568);padding:15px 22px;color:#16132b;text-decoration:none;font-size:17px;font-weight:750;border-radius:16px;box-shadow:0 5px 30px #ffae4626}
 #store:after{content:'↗'}
 aside div{color:#ccdaff;font-size:14px;margin-top:12px}
+#scan{display:none}
+#note{max-width:38ch;text-wrap:pretty}
+@media(min-width:980px) and (hover:hover) and (pointer:fine){
+ aside{display:grid;grid-template-columns:141px 1fr;gap:0 20px;align-items:center}
+ #scan{display:block;grid-row:1/3;border-radius:12px;image-rendering:pixelated}
+ #store{font-size:16px;padding:13px 15px;align-self:end;justify-self:start}
+ #note{align-self:start;margin-top:9px}
+}
 footer{font-size:13px;margin-block:0;gap:16px;padding:26px 0;color:#bfceed}
 footer span{margin-right:auto}
 @media(max-width:760px){
@@ -83,12 +91,13 @@ footer span{margin-right:auto}
 <div class="controls"><button id="tip"></button><button id="friend"></button></div>
 </article>
 <aside>
-<a id="store" href="https://apps.apple.com/app/apple-store/id6760958284?pt=128663254&amp;ct=Line5Try&amp;mt=8">Get Classic on the App Store</a>
+<img id="scan" src="store-qr.png" width="141" height="141" alt="">
+<a id="store" href="https://apps.apple.com/app/apple-store/id6760958284?pt=128663254&amp;ct=Line5Try&amp;mt=8">Get Line5 Orbs free</a>
 <div id="note"></div>
 </aside>
 </main>
 <footer><span>© 2026 Ge Liu</span><a id="support" href="https://github.com/David-Liu-G/line5-orbs/issues">Support</a><a id="privacy" href="privacy.html">Privacy</a></footer>
 <script src="board.js"></script>
-<script src="trial.js"></script>
+<script src="trial.js?v=2"></script>
 </body>
 </html>
