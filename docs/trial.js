@@ -4,10 +4,10 @@ const copy = {
   eyebrow:['LINE5 ORBS   /   PLAY A PUZZLE', 'LINE5 ORBS   /   在线试玩'],
   how:['Tap two orbs to swap them. Complete two lines of five matching colors in one move.', '点两颗球交换位置，让两排同时连成同色五连。'],
   lang:['中文','English'], support:['Support','支持'],privacy:['Privacy','隐私'],
-  store:['Get Line5 Orbs free','免费下载 Line5 Orbs'],
-  note:['12 puzzles and Daily Orbit on iPhone and iPad.', 'iPhone 和 iPad 版有 12 道谜题和每日星轨。'],
-  download:['Play more on the App Store','去 App Store 下载更多关卡'],
-  daily:['Try 15 orbs here, or unlock a new Daily Orbit each day by solving a puzzle in the app.', '再试试消 15 颗，或在游戏里通过一关，解锁每天更新的每日星轨。'],
+  quick:['Get app','下载'], store:['Get Line5 Orbs free','免费下载 Line5 Orbs'],
+  note:['12 puzzles and Daily Orbit. No ads on iPhone or iPad.', 'iPhone 和 iPad 版有 12 道谜题和每日星轨，全程无广告。'],
+  download:['Get all 12 puzzles free','免费下载，挑战全部 12 关'],
+  daily:['Try 15 orbs here. Get the app for a new puzzle every day.', '再试试消 15 颗。下载游戏，过第一关就能解锁每日新题。'],
   bonus:['Try 15 →','挑战 15 颗 →'],
   scanHint:['Scan with your iPhone.', '用 iPhone 扫码下载。'],
   friend:['Challenge a friend','考考朋友'], hint:['Hint','提示'], again:['Play again','再玩一次'],
@@ -198,6 +198,7 @@ const campaign=new Map([['friend','Line5Friends'],['video','Line5Video'],['insta
 const link=new URL($('store').href)
 if(campaign)link.searchParams.set('ct',campaign)
 $('store').href=link.href
+if($('quick'))$('quick').href=link.href
 if($('bonus'))$('bonus').href='?orbit=20261215'+(campaign?'&via='+source:'')
 $('scan').onload=render
 $('scan').onerror=()=>{ $('scan').style.display='none';render() }
