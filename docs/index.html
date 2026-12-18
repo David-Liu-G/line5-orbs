@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6760958284, affiliate-data=pt=128663254&amp;ct=Line5Try&amp;mt=8">
 <title>Line5 Orbs · Can you clear ten in one swap?</title>
-<meta name="description" content="Find the single swap that completes two lines. Play here, then try 12 puzzles and Daily Orbit on iPhone or iPad.">
+<meta name="description" content="Play a one-swap puzzle in your browser. Get Line5 Orbs free on iPhone and iPad for 12 puzzles, Daily Orbit and ad-free Classic mode.">
 <meta property="og:title" content="Can you solve this board? · Line5 Orbs">
 <meta property="og:description" content="Swap orbs to complete lines of five. Play the challenge in your browser.">
 <meta property="og:image" content="https://david-liu-g.github.io/line5-orbs/icon.png">
@@ -22,6 +22,8 @@ button{cursor:pointer;background:none;border:0}
 :focus-visible{outline:3px solid white;outline-offset:3px}
 header,main,footer{width:min(1080px,91vw);margin:auto;display:flex;align-items:center;justify-content:space-between}
 header{padding:20px 0;margin-block:0}
+#quick{display:none;margin-left:auto;margin-right:10px;padding:8px 12px;color:var(--gold);font-size:14px;font-weight:700;text-decoration:none;border-radius:18px;background:#ffdb8c16}
+#quick:after{content:' ↗'}
 .brand{display:flex;align-items:center;font:bold italic 24px Georgia,serif;gap:5px}
 .brand img{width:40px;border-radius:23%;margin-right:7px}
 .brand i,em,small,#result.won{color:var(--gold)}
@@ -77,11 +79,18 @@ footer span{margin-right:auto}
  footer{padding:16px 0;font-size:12px}#lang,#tip,#friend{padding:8px 14px;font-size:13px}
 }
 @media(max-height:700px) and (max-width:760px){main{gap:10px}header{padding:7px 0}#result{min-height:2.9em;margin-top:6px}h1{margin:0 0 4px}}
+@media(max-width:760px) and (max-height:760px){
+ #quick[href]{display:inline-block}
+}
+@media(max-width:370px){
+ .brand{font-size:18px;gap:3px}.brand img{width:28px;height:28px;margin-right:3px}
+ #quick{font-size:13px;padding:8px;margin-right:6px}#lang{padding:8px 10px}
+}
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas><canvas id="dust"></canvas>
-<header><div class="brand"><img src="icon-120.png" width="40" height="40" alt="">Line5 <i>Orbs</i></div><button id="lang">中文</button></header>
+<header><div class="brand"><img src="icon-120.png" width="40" height="40" alt="">Line5 <i>Orbs</i></div><a id="quick"></a><button id="lang">中文</button></header>
 <main>
 <section>
 <small id="eyebrow"></small>
@@ -101,6 +110,6 @@ footer span{margin-right:auto}
 </main>
 <footer><span>© 2026 Ge Liu</span><a id="support" href="https://github.com/David-Liu-G/line5-orbs/issues">Support</a><a id="privacy" href="privacy.html">Privacy</a></footer>
 <script src="board.js"></script>
-<script src="trial.js?v=3"></script>
+<script src="trial.js?v=4"></script>
 </body>
 </html>
